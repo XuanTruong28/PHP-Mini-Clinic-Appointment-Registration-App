@@ -1,0 +1,71 @@
+### Test 1: GET
+### Kỳ vọng: 200 OK
+GET http://localhost:8000/api/clinics
+
+---
+
+### Test 2: HEAD
+### Kỳ vọng: 200 OK 
+HEAD http://localhost:8000/api/clinics
+
+---
+
+### Test 3: POST
+### Kỳ vọng: 201 Created
+POST http://localhost:8000/api/appointments
+Content-Type: application/json
+
+{
+    "clinic_id": 101,
+    "patient_name": "Nguyen Van Nam"
+}
+
+---
+
+### Test 4: Wrong Content-Type (POST)
+### Kỳ vọng: 415 Unsupported Media Type
+POST http://localhost:8000/api/appointments
+Content-Type: text/plain
+
+"Đây là văn bản thuần túy"
+
+---
+
+### Test 5: Lack data (POST)
+### Kỳ vọng: 422 Unprocessable Content
+POST http://localhost:8000/api/appointments
+Content-Type: application/json
+
+{
+    "clinic_id": 0,
+    "patient_name": ""
+}
+
+---
+
+### Test 6: ID 102 - BS. Lê Thị Lệ
+### Kỳ vọng: 422 Unprocessable Content
+POST http://localhost:8000/api/appointments
+Content-Type: application/json
+
+{
+    "clinic_id": 102,
+    "patient_name": "Trang"
+}
+
+---
+
+### Test 7: Wrong method (PUT)
+### Kỳ vọng: 405 Method Not Allowed (Có header Allow: POST, OPTIONS)
+PUT http://localhost:8000/api/appointments
+Content-Type: application/json
+
+{
+    "data": "test"
+}
+
+---
+
+### Test 8:  OPTIONS
+### Kỳ vọng: 204 No Content
+OPTIONS http://localhost:8000/api/appointments
